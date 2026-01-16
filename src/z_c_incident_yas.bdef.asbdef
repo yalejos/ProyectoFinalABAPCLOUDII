@@ -1,0 +1,32 @@
+projection;
+strict ( 2 );
+use side effects;
+use draft;
+
+define behavior for Z_C_INCIDENT_YAS alias Incident
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action changeStatus;
+
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _History { create; with draft; }
+}
+
+define behavior for Z_C_INC_HISTORY_YAS alias History
+use etag
+{
+  //use update;
+  //use delete;
+
+  use association _Incident { with draft; }
+}

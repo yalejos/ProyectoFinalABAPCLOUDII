@@ -1,0 +1,5 @@
+CLASS zbp_r_incident_yas DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_incident_yas.
+ENDCLASS.
+
+CLASS zbp_r_incident_yas IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+
+@UI: { headerInfo: { typeName: 'Incident',
+                     typeNamePlural: 'Incidents',
+                     title:{ type: #STANDARD,
+                             value: 'IncidentID' }
+                     },
+       presentationVariant: [{ sortOrder: [{ by: 'IncidentID',
+                                             direction: #ASC }],
+                               visualizations: [{ type: #AS_LINEITEM }]
+                            }]
+      }
+
+annotate entity Z_C_INCIDENT_YAS with
+{
+  @UI.facet: [{ id: 'Incident',
+                purpose:       #STANDARD,
+                type:          #IDENTIFICATION_REFERENCE,
+                label:         'Inicident',
+                position:      10 },
+              { id:            'History',
+                purpose:       #STANDARD,
+                type:          #LINEITEM_REFERENCE,
+                label:         'Incident History',
+                position:      20,
+                targetElement: '_History'}]
+  @UI.hidden: true
+
+  @UI: { lineItem: [{ position: 10,
+                   importance: #HIGH,
+                   label: 'Incident UUID' },
+
+                  { type: #FOR_ACTION,
+                    dataAction: 'changeStatus',
+                    label: 'Change Status',
+                    position: 10 }
+                ],
+
+       selectionField: [{ position: 10 }],
+
+       identification: [{ position: 10 ,
+                          label: 'Incident UUID'},
+
+                        { type: #FOR_ACTION,
+                          dataAction: 'changeStatus',
+                          label: 'Change Status',
+                          position: 10 }
+                        ]
+
+    }
+  IncidentUUID;
+
+  @UI: { lineItem:[{ position: 20,
+                     importance: #MEDIUM,
+                     label: 'Incident ID' }],
+        selectionField: [{ position: 20 }],
+        identification: [{ position: 20 }]
+    }
+  IncidentID;
+
+  @UI: { lineItem: [{ position: 30,
+                      importance: #LOW}],
+         identification: [{ position: 30 }] }
+  Title;
+
+  @UI: { lineItem:[{ position: 40,
+                     importance: #LOW }],
+      selectionField: [{ position: 40 }],
+      identification: [{ position: 40 }]}
+  Description;
+
+  @UI: { lineItem:[{ position: 50,
+                     importance: #LOW}],
+        selectionField: [{ position: 50 }],
+        identification: [{ position: 50 }]}
+
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_DD_STATUS_VH_YAS',
+                                                 element: 'StatusCode'},
+                                                 useForValidation: true }]
+  Status;
+
+  @UI: { lineItem:[{ position: 60,
+                     importance: #LOW,
+                     label:'Priority'}],
+          selectionField: [{ position: 60 }],
+          identification: [{ position: 60 }]    }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_DD_PRIORITY_VH_YAS',
+                                                 element: 'PriorityCode'},
+                                                 useForValidation: true }]
+  Priority;
+
+  @UI: { lineItem:[{ position: 70,
+                     importance: #LOW }],
+
+          selectionField: [{ position: 70 }],
+
+          identification: [{ position: 70 }]
+    }
+  CreationDate;
+
+  @UI: { lineItem:[{ position: 80,
+                     importance: #LOW }],
+
+          selectionField: [{ position: 80 }],
+
+          identification: [{ position: 80 }]
+    }
+  ChangedDate;
+  @UI: {          
+          identification: [{ position: 90 }]
+       }
+  
+  Responsible;
+  
+  @UI.hidden: true
+  LocalCreatedBy;
+  @UI.hidden: true
+  LocalCreatedAt;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  _History;
+
+}

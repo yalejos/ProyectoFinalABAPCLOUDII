@@ -1,0 +1,150 @@
+managed implementation in class zbp_r_incident_yas unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z_R_INCIDENT_YAS alias Incident
+persistent table zdt_inct_yas
+draft table zdt_inct_d_yas
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+
+{
+  create;
+  update;
+  delete ( features : instance );
+
+  // Autoincremental
+  field ( readonly, numbering : managed ) IncidentUUID;
+
+  //  (Read-only)
+  field ( readonly )
+  IncidentID,
+  Status,
+  CreationDate,
+  ChangedDate,
+  Responsible,
+  LocalCreatedBy,
+  LocalCreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  // Campos Obligatorios
+  field ( mandatory ) Title, Description, Priority;
+
+
+  // -- ASOCIACIONES --
+  // Composición con historial (create instance y draft)
+  association _History { create ( features : instance ); with draft; }
+
+  // -- DETERMINACIONES --
+  // Valores iniciales al abrir la vista de creación (On Modify)
+  determination setInitialValues on modify { create; }
+
+  // Creation al editat un registro (On Modify)
+  // determination setChangedDate on save { update; create; }
+
+  // Crear historial inicial al guardar (On Save)
+  determination createInitialHistory on save { create; }
+
+  // Determine Changed Date (On Modify)
+
+   determination setChangeDate on save { update; create;  }
+
+  // -- ACTIONS --
+  //Cambiar status y guardar datos del historial de incidentes
+  action ( features : instance, authorization : update ) changeStatus  parameter z_dd_change_status_yas  result [1] $self;
+
+  internal action setHistory;
+
+
+  // -- SIDE EFFECTS (Efectos secundarios) --
+  // Actualiza la vista de historial cuando se ejecuta la acción de estatus
+  side effects
+  { action changeStatus affects $self;
+     }
+
+
+  //--VALIDATIONS--
+
+//  validation validateMandatoryFields on save { update; create; field Title, Description, Priority, CreationDate; }
+ validation validateMandatoryFields on save { update; create;  }
+
+  determine action validateFieldsMandatory { validation validateMandatoryFields; }
+
+
+  // -- DRAFT ACTIONS --
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+
+    validation validateMandatoryFields;
+
+  }
+
+  mapping for zdt_inct_yas
+    {
+      IncidentUUID       = inc_uuid;
+      IncidentID         = incident_id;
+      Title              = title;
+      Description        = description;
+      Status             = status;
+      Priority           = priority;
+      CreationDate       = creation_date;
+      ChangedDate        = changed_date;
+      Responsible        = responsible;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for Z_DD_INC_HISTORY_YAS alias History
+persistent table zdt_inct_h_yas
+draft table zdt_inct_h_d_yas
+lock dependent by _Incident
+authorization dependent by _Incident
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  // Clave Primaria Autoincremental
+  field ( readonly, numbering : managed ) HisUuid;
+
+  // Campos de solo lectura
+
+  field ( readonly )
+  IncUuid,
+  LocalCreatedBy,
+  LocalCreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  // Asociación con el padre con soporte para Draft
+  association _Incident { with draft; }
+
+  mapping for zdt_inct_h_yas
+    {
+      HisUUID            = his_uuid;
+      IncUUID            = inc_uuid;
+      HisID              = his_id;
+      PreviousStatus     = previous_status;
+      NewStatus          = new_status;
+      Text               = text;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+
+}

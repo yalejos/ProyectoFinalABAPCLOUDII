@@ -1,0 +1,10 @@
+@EndUserText.label: 'Service definition for incidents'
+@ObjectModel: {
+  leadingEntity: {
+    name: 'Z_C_INCIDENT_YAS'
+  }
+}
+define service ZSD_INCIDENT_YAS {
+  expose Z_C_INCIDENT_YAS    as Incident;
+  expose Z_C_INC_HISTORY_YAS as History;
+}

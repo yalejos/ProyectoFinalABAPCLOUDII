@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@UI.createHidden: true
+@UI: { headerInfo: { typeName: 'History',
+                     typeNamePlural: 'Histories',
+                     title:{ type: #STANDARD,
+                             value: 'HisId' }
+                     },
+       presentationVariant: [{ sortOrder: [{ by: 'HisId',
+                                             direction: #ASC }],
+                               visualizations: [{ type: #AS_LINEITEM }]
+                            }]
+      }
+annotate entity Z_C_INC_HISTORY_YAS with
+{
+  @UI.facet: [{ id: 'Incident',
+             purpose:       #STANDARD,
+             type:          #IDENTIFICATION_REFERENCE,
+             label:         'Incident History',
+             position:      10 }]
+
+ 
+  @UI.hidden: true
+  HisUuid;
+
+ 
+  @UI.hidden: true
+
+  IncUuid;
+
+  @UI: { lineItem: [{ position: 10,
+                      importance: #MEDIUM}],
+         identification: [{ position: 10 }]}
+  HisId;
+
+  @UI: { lineItem: [{ position: 20,
+                     importance:#LOW}],
+        identification: [{ position: 20 }]}
+  PreviousStatus;
+
+  @UI: { lineItem: [{ position: 30,
+                     importance: #LOW}],
+        identification: [{ position: 30 }]}
+  NewStatus;
+
+  @UI: { lineItem: [{ position: 40,
+                     importance: #LOW}],
+        identification: [{ position: 40 }]}
+  Text;
+  
+  @UI.hidden: true
+  LocalCreatedBy;
+  @UI.hidden: true
+  LocalCreatedAt;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  @UI.hidden: true
+  _Incident;
+
+}
